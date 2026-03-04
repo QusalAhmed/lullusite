@@ -4,7 +4,7 @@ import { cache } from 'react'
 
 // db
 import db from "@/lib/drizzle-agent";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { productTable } from "@/db/product.schema";
 
 
@@ -54,7 +54,11 @@ const getProduct = async (productId: string)=> {
                     },
                 }
             },
-            where: eq(productTable.id, productId)
+            where: and(
+                eq(productTable.id, productId),
+                eq(productTable.isActive, true),
+                eq(productTable.isSuspended, false),
+            )
         })
 }
 
